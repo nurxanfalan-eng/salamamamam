@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#f9f3ee" />
+  <title>Crepes - 50 Qəpik Lənkəran</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Ana Səhifə</span>
+  </button>
+  <button class="nav-btn" data-page="menu" onclick="showPage('menu')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+    <span>Menyu</span>
+  </button>
+  <button class="nav-btn" data-page="gallery" onclick="showPage('gallery')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <span>Qalerya</span>
+  </button>
+  <button class="nav-btn" data-page="order" onclick="showPage('order')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+    <span>Sifariş</span>
+  </button>
+  <button class="nav-btn" data-page="about" onclick="showPage('about')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Haqqında</span>
+  </button>
+</nav>
+
+<!-- ===== PAGES ===== -->
+<div class="pages-wrapper">
+
+  <!-- ==============================
+       HOME PAGE
+       ============================== -->
+  <div class="page active" id="page-home">
+    <header class="home-header">
+      <div class="logo-wrap">
+        <img src="https://www.genspark.ai/api/files/s/QrJiNW7M" alt="Crepes Logo" class="hero-img" />
+      </div>
+      <h1 class="brand-title">50 Qəpik Lənkəran</h1>
+      <p class="brand-sub">Ən dadlı krepeslər sizin üçün!</p>
+      <div class="home-btns">
+        <button class="btn-primary" onclick="showPage('menu')">Menyuya Bax</button>
+        <button class="btn-secondary" onclick="showPage('order')">Sifariş Et</button>
+      </div>
+    </header>
+
+    <!-- Most Ordered -->
+    <section class="section">
+      <h2 class="section-title">⭐ Ən Çox Sifariş Edilən</h2>
+      <div class="scroll-row" id="popularRow"></div>
+    </section>
+
+    <!-- Working Hours -->
+    <section class="section hours-section">
+      <h2 class="section-title">🕐 İşləmə Saatları</h2>
+      <div class="hours-card">
+        <div class="hours-row">
+          <span class="day">Bazar ertəsi – Cümə</span>
+          <span class="time">09:00 – 22:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Şənbə</span>
+          <span class="time">09:00 – 23:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Bazar</span>
+          <span class="time">10:00 – 23:00</span>
+        </div>
+        <div class="hours-row open-badge">
+          <span class="day">Status</span>
+          <span class="time" id="openStatus">Yüklənir...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ teaser -->
+    <section class="section">
+      <button class="faq-teaser-btn" onclick="showPage('faq')">❓ Tez-tez soruşulan suallar →</button>
+    </section>
+
+    <div style="height:90px"></div>
+  </div>
+
+  <!-- ==============================
+       MENU PAGE
+       ============================== -->
+  <div class="page" id="page-menu">
+    <div class="page-top-bar">
+      <h2 class="page-title">Menyu</h2>
+    </div>
+
+    <!-- Cart Bar -->
+    <div class="cart-bar" id="cartBar" style="display:none">
+      <span id="cartCount">0 məhsul</span>
+      <button class="cart-bar-btn" onclick="showPage('order')">Sifarişə keç →</button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="filterCat('sweet')">🍫 Şirin</button>
+      <button class="cat-tab" onclick="filterCat('savory')">🥗 Doyumlu</button>
+      <button class="cat-tab" onclick="filterCat('drinks')">🥤 İçkilər</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div style="height:90px"></div>
+  </div>
+
+  <!-- ==============================
+       GALLERY PAGE
+       ============================== -->
+  <div class="page" id="page-gallery">
+    <div class="page-top-bar">
+      <h2 class="page-title">Qalerya</h2>
+    </div>
+    <p class="gallery-sub">Şəkilə toxunun – böyütsün</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <button class="lb-close" onclick="closeLightbox()">✕</button>
+      <button class="lb-prev" onclick="event.stopPropagation();lbNav(-1)">‹</button>
+      <img id="lbImg" src="" alt="" />
+      <button class="lb-next" onclick="event.stopPropagation();lbNav(1)">›</button>
+    </div>
+
+    <div style="height:90px"></div>
+  </div>
+
+  <!-- ==============================
+       ORDER PAGE
+       ============================== -->
+  <div class="page" id="page-order">
+    <div class="page-top-bar">
+      <h2 class="page-title">Sifariş Et</h2>
+    </div>
+
+    <!-- Cart Items -->
+    <section class="section">
+      <h3 class="sub-title">🛒 Seçilmiş Məhsullar</h3>
+      <div id="cartItems" class="cart-items-list">
+        <p class="empty-cart">Hələ heç nə seçilməyib. <button class="link-btn" onclick="showPage('menu')">Menyuya bax →</button></p>
+      </div>
+      <div id="cartTotal" class="cart-total" style="display:none"></div>
+    </section>
+
+    <!-- Order Form -->
+    <section class="section">
+      <h3 class="sub-title">📋 Məlumatlarınız</h3>
+      <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Ad Soyadınız *</label>
+          <input type="text" id="oName" placeholder="Adınız" required />
+        </div>
+        <div class="form-group">
+          <label>Telefon *</label>
+          <input type="tel" id="oPhone" placeholder="+994 XX XXX XX XX" required />
+        </div>
+        <div class="form-group">
+          <label>Çatdırılma ünvanı *</label>
+          <input type="text" id="oAddress" placeholder="Ünvanınızı yazın" required />
+        </div>
+        <div class="form-group location-group">
+          <button type="button" class="btn-location" onclick="getLocation()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Konumumu Al
+          </button>
+          <span id="locationStatus" class="loc-status"></span>
+        </div>
+        <div class="form-group">
+          <label>Əlavə qeyd</label>
+          <textarea id="oNote" placeholder="Əlavə istəkləriniz..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Əl ilə məhsul əlavə et</label>
+          <input type="text" id="oExtra" placeholder="Məs: 2x Nutella Crepes" />
+        </div>
+        <button type="submit" class="btn-submit">WhatsApp ilə Sifariş Ver 📲</button>
+      </form>
+    </section>
+
+    <div style="height:90px"></div>
+  </div>
+
+  <!-- ==============================
+       RESERVATION PAGE
+       ============================== -->
+  <div class="page" id="page-reservation">
+    <div class="page-top-bar">
+      <h2 class="page-title">Rezervasiya</h2>
+    </div>
+    <section class="section">
+      <form class="order-form" id="resForm" onsubmit="submitReservation(event)">
+        <div class="form-group">
+          <label>Ad Soyadınız *</label>
+          <input type="text" id="rName" placeholder="Adınız" required />
+        </div>
+        <div class="form-group">
+          <label>Telefon *</label>
+          <input type="tel" id="rPhone" placeholder="+994 XX XXX XX XX" required />
+        </div>
+        <div class="form-group">
+          <label>Neçə nəfər? *</label>
+          <input type="number" id="rPeople" placeholder="Nəfər sayı" min="1" max="50" required />
+        </div>
+        <div class="form-group">
+          <label>Tarix və Vaxt *</label>
+          <input type="datetime-local" id="rDate" required />
+        </div>
+        <div class="form-group">
+          <label>Əlavə qeyd</label>
+          <textarea id="rNote" placeholder="Xüsusi istəkləriniz..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">WhatsApp ilə Rezervasiya Et 📲</button>
+      </form>
+    </section>
+    <div style="height:90px"></div>
+  </div>
+
+  <!-- ==============================
+       ABOUT PAGE
+       ============================== -->
+  <div class="page" id="page-about">
+    <div class="page-top-bar">
+      <h2 class="page-title">Haqqında</h2>
+    </div>
+
+    <!-- Info -->
+    <section class="section about-hero">
+      <img src="https://www.genspark.ai/api/files/s/X2jebG8i" alt="Logo" class="about-logo" />
+      <h2 class="about-brand">Salam 50 Qəpik Lənkəran</h2>
+      <p class="about-desc">Lənkəranda ən dadlı krepesləri sizə təqdim edirik. Təzə, keyfiyyətli inqredientlərlə hazırlanan krepeslərimiz hər damağa uyğundur!</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="section">
+      <h3 class="sub-title">📞 Əlaqə Nömrəsi</h3>
+      <a class="contact-card" href="https://wa.me/994502531989?text=Salam%2C%20sizinlə%20əlaqə%20saxlamaq%20istəyirəm." target="_blank">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">+994 50 253 19 89</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Address -->
+    <section class="section">
+      <h3 class="sub-title">📍 Ünvan</h3>
+      <a class="contact-card" href="https://maps.app.goo.gl/KxRhchVD7wBTEM1b9" target="_blank">
+        <div class="contact-icon">🗺️</div>
+        <div>
+          <div class="contact-label">Xəritədə Gör</div>
+          <div class="contact-val">Lənkəran, Azərbaycan</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Instagram -->
+    <section class="section">
+      <h3 class="sub-title">📸 Instagram</h3>
+      <a class="contact-card" href="https://www.instagram.com/50qepikzeytun_lenkeran?igsh=MTN1NTV5N291NGlucQ==" target="_blank">
+        <div class="contact-icon">📷</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val">@50qepikzeytun_lenkeran</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Working Hours -->
+    <section class="section hours-section">
+      <h3 class="sub-title">🕐 İşləmə Saatları</h3>
+      <div class="hours-card">
+        <div class="hours-row"><span class="day">Bazar ertəsi – Cümə</span><span class="time">09:00 – 22:00</span></div>
+        <div class="hours-row"><span class="day">Şənbə</span><span class="time">09:00 – 23:00</span></div>
+        <div class="hours-row"><span class="day">Bazar</span><span class="time">10:00 – 23:00</span></div>
+      </div>
+    </section>
+
+    <!-- Reservation Button -->
+    <section class="section">
+      <button class="btn-primary" style="width:100%" onclick="showPage('reservation')">Rezervasiya Et 🪑</button>
+    </section>
+
+    <!-- FAQ Button -->
+    <section class="section">
+      <button class="faq-teaser-btn" onclick="showPage('faq')">❓ Tez-tez soruşulan suallar →</button>
+    </section>
+
+    <div style="height:90px"></div>
+  </div>
+
+  <!-- ==============================
+       FAQ PAGE
+       ============================== -->
+  <div class="page" id="page-faq">
+    <div class="page-top-bar">
+      <button class="back-btn" onclick="history.back()">←</button>
+      <h2 class="page-title">Tez-tez Soruşulanlar</h2>
+    </div>
+    <section class="section">
+      <div class="faq-list" id="faqList"></div>
+    </section>
+    <div style="height:90px"></div>
+  </div>
+
+</div><!-- end pages-wrapper -->
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal" onclick="closeModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="modalImg" src="" alt="" class="modal-img" />
+    <div class="modal-body">
+      <h3 id="modalName"></h3>
+      <p id="modalIngredients" class="modal-ingr"></p>
+      <div class="modal-price-row">
+        <span id="modalPrice" class="modal-price"></span>
+        <button id="modalAddBtn" class="btn-add-cart" onclick="addToCartFromModal()">Səbətə at</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
